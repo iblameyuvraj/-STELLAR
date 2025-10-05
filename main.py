@@ -687,16 +687,16 @@ def get_chart_data():
 # ============================================================================
 
 # Serve static files (CSS, JS, images, etc.)
-app.mount("/static", StaticFiles(directory="../frontend"), name="static")
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Catch-all route to serve index.html for any non-API path
 @app.get("/{full_path:path}")
 async def serve_spa(full_path: str):
     """Serve frontend for all non-API routes"""
-    file_path = f"../frontend/{full_path}"
+    file_path = f"static/{full_path}"
     if os.path.exists(file_path) and os.path.isfile(file_path):
         return FileResponse(file_path)
-    return FileResponse("../frontend/index.html")
+    return FileResponse("index.html")
 
 
 # ============================================================================
